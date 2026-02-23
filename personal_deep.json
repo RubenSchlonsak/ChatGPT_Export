@@ -1,0 +1,571 @@
+{
+  "personal_categories": {
+    "Beziehung & Sozial": 146,
+    "Shopping & Produkte": 120,
+    "Texte & Schreiben": 85,
+    "Fitness & Sport": 83,
+    "Haustiere": 80,
+    "Auto & Mobilität": 50,
+    "Finanzen & Investment": 50,
+    "Kochen & Rezepte": 48,
+    "Gaming": 40,
+    "Musik": 39,
+    "Reisen": 37,
+    "KI & ChatGPT": 34,
+    "Bildung & Lernen": 28,
+    "Gesundheit": 26,
+    "DIY & Maker": 22,
+    "Mode & Style": 21,
+    "Filme & Serien": 20,
+    "Rechtliches": 16,
+    "Bewerbung & Karriere": 14,
+    "Fotografie": 11,
+    "Philosophie & Meinungen": 5,
+    "Sprachen lernen": 4,
+    "Wohnung & Haushalt": 3,
+    "Smart Home": 3
+  },
+  "personal_category_examples": {
+    "Haustiere": [
+      "Fabrication Research Submission",
+      "Thesis Kickoff Meeting",
+      "Heart rate sketch M5Stack",
+      "Posthumous AI Alignment",
+      "Hund heult wegen Hündin"
+    ],
+    "Shopping & Produkte": [
+      "Bachelor's Thesis Prep",
+      "Gibson Les Paul Deluxe Preis",
+      "New chat",
+      "Bewertung des Nutzerkontakts",
+      "Humanizer Präferenz gespeichert"
+    ],
+    "Texte & Schreiben": [
+      "Notenkorrektur Anfrage",
+      "Email polishing suggestions",
+      "PoHC Erfindungsbeschreibung",
+      "Tabellen nebeneinander platzieren",
+      "Schneller Schreibplan Paper"
+    ],
+    "Gaming": [
+      "GitLab Seite hosten",
+      "Machtmodell der LLMs",
+      "Fender Custom Shop Seriennummer",
+      "Reichtum und Handlungsspielraum",
+      "Insta message draft"
+    ],
+    "Kochen & Rezepte": [
+      "Projektantrag erweitern",
+      "Projektgruppe CPHS Zugriff",
+      "New chat",
+      "Glucosole Anleitung PDF",
+      "Cloudflare Tunnel Setup"
+    ],
+    "Beziehung & Sozial": [
+      "Datenbank .db ausführen",
+      "iWOAR figure in LaTeX",
+      "Notenüberprüfung Anfrage",
+      "Geburtstagsgrüße zum 70.",
+      "New chat"
+    ],
+    "KI & ChatGPT": [
+      "HAR Labeling Comparison",
+      "LLM und Bewusstsein",
+      "Kleine LLMs und große Modelle",
+      "Prompt as Power",
+      "LLM Delegation und Agency"
+    ],
+    "Rechtliches": [
+      "Berichtsbewertungen Bachelor Informatik",
+      "Rückgaberecht Server Windows",
+      "Bluetooth App Berechtigung",
+      "Rechtliche Frage Paper Titel",
+      "E-Mail an Janne schreiben"
+    ],
+    "Auto & Mobilität": [
+      "Autoren extrahieren CSV",
+      "Top 10 Autoren Ranking",
+      "Skript zum Zählen von Autoren",
+      "Risiken autonomer Agenten",
+      "Geräusch bei Kurvenfahrt"
+    ],
+    "Finanzen & Investment": [
+      "Epstein und Bitcoin Fakten",
+      "iWOAR Locations Map",
+      "OpenClaw Nutzung und Grenzen",
+      "Headstock Decal Ideen",
+      "ISM330DHCX Firmware Setup"
+    ],
+    "Mode & Style": [
+      "Schuhbestätigung Varianten",
+      "6 mm Schuheinlage Integration",
+      "Create landscape poster",
+      "SAFE System Konzept",
+      "Tab-Navigation Fix"
+    ],
+    "Fitness & Sport": [
+      "E-Mail Optimierung Vorschläge",
+      "Deep Learning Limitations",
+      "Smart Insole T-Shirt Design",
+      "E-Mail Formulierungshilfe",
+      "Paper Review Zusammenfassung"
+    ],
+    "Sprachen lernen": [
+      "Übersetzung auf Deutsch",
+      "Umfrage zur KI-Forschung",
+      "Übersetzung von Fußbegriffen",
+      "Schnellstart Leck OPNSense"
+    ],
+    "Musik": [
+      "Anti-Kriegs-Song Karrierechance",
+      "Nachricht an Verkäufer",
+      "Abrichten der Gitarrenbünde",
+      "Werkzeug für Gitarren- und Möbelbau",
+      "Preis für Pickguard bestimmen"
+    ],
+    "Reisen": [
+      "CHI Final Slide",
+      "Surgical Paper Compression",
+      "Nachrichtenvorschlag erstellen",
+      "Synthese Abschnitt hinzufügen",
+      "AliExpress Transit Status"
+    ],
+    "Bewerbung & Karriere": [
+      "Betreuer Aufgaben Promotion",
+      "Email für Terminvereinbarung",
+      "Befristung nach WissZeitVG",
+      "Formulierung verbessern",
+      "TPU-Sohle Prototyp Entwicklung"
+    ],
+    "DIY & Maker": [
+      "ESP32-S3 3D Druck Gehäuse",
+      "Akkuwerkzeug Kompatibilität",
+      "3D-Druck Gehäuse für ESP32-S3",
+      "Bräunen von Holzoberflächen",
+      "Stilisiertes Icon erstellen"
+    ],
+    "Bildung & Lernen": [
+      "Delegierte Macht in LLM",
+      "ESP32 BMI270 BLE V2",
+      "Idee und Implementierung PoHC",
+      "Besser synthetisieren lernen",
+      "LaTeX Referenzierung erklären"
+    ],
+    "Fotografie": [
+      "Photonische Chips für KI",
+      "Objekt-Präsenz und HAR",
+      "Positionsbestimmung mit LLM",
+      "Camera ready Checkliste",
+      "Fehlerbehebung Python App"
+    ],
+    "Filme & Serien": [
+      "NimBLE callback error fix",
+      "Empfohlene Akku-Werkzeug-Sets",
+      "BLE Streaming Architektur",
+      "Anime Zeichnung anfertigen",
+      "CBOR Fragmentierung Fix"
+    ],
+    "Gesundheit": [
+      "OnlyFeet thesis topics",
+      "Self-learning HAR on Edge",
+      "Submission revisions comparison",
+      "On-device calibration extensions",
+      "Akzeptanz Versicherungsfachwirt Erklärung"
+    ],
+    "Wohnung & Haushalt": [
+      "Hausanalyse ohne Ort",
+      "Ikea Schrank Identifikation",
+      "SSH mit GitLab einrichten"
+    ],
+    "Smart Home": [
+      "Hailo AI Installation Raspberry Pi",
+      "ESP32-CAM Raspberry Pi Verbindung",
+      "Alexandra Fröhlichs Bücher Themen"
+    ],
+    "Philosophie & Meinungen": [
+      "iWOAR 2025 Beitrag Ideen",
+      "Kritik am Klimawandel",
+      "Linke YouTuber in DE",
+      "NeuroSync Zukunftsvision und Widerstand",
+      "Edge AI in HAR"
+    ]
+  },
+  "uncategorized_count": 1187,
+  "uncategorized_sample": [
+    "1.2 TSI Abgasfilter Degeneration",
+    "Paper Modell Modalität Tabelle",
+    "AktiDia Paper Sensoren Modelle",
+    "New chat",
+    "Noise im Accelerometer",
+    "Workshop Beitrag Analyse",
+    "Workshop zu Sichtbarkeit",
+    "Ranking Mensch vs Computer",
+    "Wo ist Research Profil",
+    "Posthumous AI Alignment",
+    "AOE Zeitumrechnung",
+    "Posthumous AI Alignment",
+    "BiAlign Workshop CHI 2026",
+    "Keywords nach Auftauchen ordnen",
+    "Keywords pro Paper",
+    "SQL Abfrage Workshop",
+    "Software für Edge-AI Forschung",
+    "PDF Trend Analyse",
+    "Bachelor's Thesis Co-Supervision",
+    "Thesis Topic and Kickoff",
+    "Berechnung von Formeln",
+    "Les Paul Deluxe Pickguards",
+    "Shiba und Unternährung",
+    "Zusammenfassung eskalierender E-Mails",
+    "Roboterkontrolle und Sicherheit",
+    "70s Goldtop Pickguards",
+    "Steckertyp Identifikation",
+    "Priorisierung für Output",
+    "Simultane lokale Promos",
+    "BibTeX Fehler bei Springer"
+  ],
+  "top_100_words": {
+    "har": 147,
+    "für": 138,
+    "edge": 136,
+    "paper": 84,
+    "mit": 55,
+    "smart": 42,
+    "erklärung": 37,
+    "imu": 36,
+    "erstellen": 34,
+    "ble": 32,
+    "bewertung": 31,
+    "latex": 30,
+    "sensor": 30,
+    "research": 29,
+    "design": 26,
+    "app": 24,
+    "ideen": 24,
+    "review": 24,
+    "insole": 23,
+    "request": 22,
+    "overview": 21,
+    "anfrage": 20,
+    "setup": 20,
+    "fehlerbehebung": 20,
+    "thesis": 19,
+    "analyse": 19,
+    "code": 19,
+    "image": 19,
+    "gibson": 18,
+    "forschung": 18,
+    "windows": 18,
+    "llm": 18,
+    "poster": 18,
+    "mail": 17,
+    "bibtex": 17,
+    "integration": 17,
+    "meeting": 16,
+    "model": 16,
+    "feedback": 16,
+    "lösung": 16,
+    "activity": 16,
+    "chi": 14,
+    "bild": 14,
+    "imwut": 14,
+    "footwear": 14,
+    "comparison": 13,
+    "csv": 13,
+    "vorschläge": 13,
+    "docker": 13,
+    "insoles": 13,
+    "fix": 13,
+    "update": 13,
+    "tipps": 13,
+    "sensoren": 12,
+    "zusammenfassung": 12,
+    "konfiguration": 12,
+    "python": 12,
+    "problem": 12,
+    "summary": 12,
+    "email": 11,
+    "fehler": 11,
+    "anleitung": 11,
+    "learning": 11,
+    "verbessern": 11,
+    "recognition": 11,
+    "fender": 11,
+    "teaser": 11,
+    "shoe": 11,
+    "modelle": 10,
+    "icon": 10,
+    "llms": 10,
+    "verbesserung": 10,
+    "error": 10,
+    "citation": 10,
+    "data": 10,
+    "iwoar": 9,
+    "berechnung": 9,
+    "server": 9,
+    "nutzung": 9,
+    "flutter": 9,
+    "sohle": 9,
+    "creation": 9,
+    "prototyp": 9,
+    "zur": 9,
+    "unterschiede": 9,
+    "hardware": 9,
+    "jetson": 9,
+    "tabelle": 8,
+    "gitlab": 8,
+    "zum": 8,
+    "bluetooth": 8,
+    "installation": 8,
+    "oder": 8,
+    "messung": 8,
+    "druck": 8,
+    "human": 8,
+    "text": 8,
+    "cloud": 8,
+    "status": 8,
+    "focusrite": 8
+  },
+  "top_10_conversations": [
+    {
+      "title": "Intelligenter Sicherheitsschuh SAFE",
+      "date": "2024-09-03",
+      "msgs": 320,
+      "chars": 1293767,
+      "first_msg": "Projektname: Sicherheitsschuh mit Anomalie-Früh-Erkennung (SAFE)\nZiel: Entwicklung eines intelligenten Sicherheitsschuhs, der die Sicherheit und Leistungsfähigkeit von Rettungskräften durch die Erkenn"
+    },
+    {
+      "title": "Edge HAR Models Overview",
+      "date": "2024-12-28",
+      "msgs": 12,
+      "chars": 485409,
+      "first_msg": "The state-of-the-art models for Edge-Enabled Human Activity Recognition (HAR) focus on optimizing performance while minimizing computational demands, making them suitable for deployment on resource-co"
+    },
+    {
+      "title": "ESP32 IMU BLE Integration",
+      "date": "2024-10-10",
+      "msgs": 44,
+      "chars": 433373,
+      "first_msg": "i have mi esp 32 with display an i want to get the data of imu with bluetooth LE too a smartphone. in the first step i want to go from the main.cpp included later to the configuration of the device, w"
+    },
+    {
+      "title": "Pip und pyserial installieren",
+      "date": "2025-08-08",
+      "msgs": 283,
+      "chars": 415308,
+      "first_msg": "\r\n[notice] A new release of pip available: 22.3 -> 25.2\r\n[notice] To update, run: C:\\Users\\rs280\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -m pip install --upgrade pip\r\nPS C:\\Users\\rs280\\OneD"
+    },
+    {
+      "title": "HAR Datenaufzeichnung mit ESP32",
+      "date": "2024-11-07",
+      "msgs": 24,
+      "chars": 346670,
+      "first_msg": "wie werden in feld HAR activities aufgezeichnet , gespeichert zum Trainieren einer KI benutzt. Ich habe einen esp32 mit einer IMU im moment schickt die einfach ihre daten auf die Bluetooth schnittstel"
+    },
+    {
+      "title": "ESP32 Sensor Datenübertragung",
+      "date": "2024-10-23",
+      "msgs": 133,
+      "chars": 338782,
+      "first_msg": "Ich habe ein Projekt mit einem waveshare esp 32 mit display ohne touch , der noch zukünftig neben der IMU weitere Sensoren bekommen soll. Damit sollen Untergründe und Haltungen bzw. Bewegungen erkannt"
+    },
+    {
+      "title": "ESP32 BLE Data Display",
+      "date": "2024-10-28",
+      "msgs": 25,
+      "chars": 330299,
+      "first_msg": "#include <Arduino.h>\r\n#include \"LCD_Test.h\"\r\n#include <WiFi.h>\r\n#include <WiFiClient.h>\r\n#include <BLEDevice.h>\r\n#include <BLEUtils.h>\r\n#include <BLEServer.h>\r\n\r\nUWORD Imagesize = LCD_1IN28_HEIGHT * L"
+    },
+    {
+      "title": "Musikgeschmack Analyse und Schlussfolgerung",
+      "date": "2025-02-17",
+      "msgs": 7,
+      "chars": 295803,
+      "first_msg": "Evaluiere anhand der eingefügten daten von spotify meine Musikgeschmack und gebe Folgerungen ab zu mir als Person. die CSV:Track name,Artist name,Album,Playlist name,Type,ISRC,Spotify - id\r\n\"Mein Herz"
+    },
+    {
+      "title": "Token basierte HAR Fuß",
+      "date": "2026-01-10",
+      "msgs": 122,
+      "chars": 281468,
+      "first_msg": "Token basierte HAR am Fuß gibt es da sowas"
+    },
+    {
+      "title": "Backend mit Docker",
+      "date": "2025-01-24",
+      "msgs": 126,
+      "chars": 277605,
+      "first_msg": "ich habe eine app gebaut die sensor daten von einem microcontroller  aufnimmt und dann in ein  google drive speichert. Das ganze solle später zur aktivitätserkennung benutzt werden. Statt dem google d"
+    }
+  ],
+  "usage_patterns": {
+    "Fragen & Erklärungen": 491,
+    "Erstellen & Generieren": 581,
+    "Fehler & Debugging": 142,
+    "Review & Korrektur": 153,
+    "Übersetzungen": 29
+  },
+  "late_night_sessions": 27,
+  "late_night_samples": [
+    {
+      "title": "Wo ist Research Profil",
+      "time": "2026-02-12 23:36",
+      "hour": 23
+    },
+    {
+      "title": "Priorisierung für Output",
+      "time": "2026-02-06 02:30",
+      "hour": 2
+    },
+    {
+      "title": "Simultane lokale Promos",
+      "time": "2026-02-06 01:38",
+      "hour": 1
+    },
+    {
+      "title": "Moltbook Nutzung für Forscher",
+      "time": "2026-02-01 01:04",
+      "hour": 1
+    },
+    {
+      "title": "Cloudflare Tunnels Setup",
+      "time": "2026-01-29 00:36",
+      "hour": 0
+    },
+    {
+      "title": "Denys Matthies Einschätzung",
+      "time": "2026-01-28 04:35",
+      "hour": 4
+    },
+    {
+      "title": "Anfrage für Materialnutzung",
+      "time": "2026-01-23 00:07",
+      "hour": 0
+    },
+    {
+      "title": "Guyker vs Wilkinson Tremolo Weight",
+      "time": "2025-12-29 23:03",
+      "hour": 23
+    },
+    {
+      "title": "Reichtum und Handlungsspielraum",
+      "time": "2025-12-22 23:06",
+      "hour": 23
+    },
+    {
+      "title": "Freundschaftsanfrage formulieren",
+      "time": "2025-11-07 23:57",
+      "hour": 23
+    }
+  ],
+  "hobbies_detected": {
+    "Writing/LaTeX": 59,
+    "Coffee/Tea": 47,
+    "Travel": 36,
+    "Surfing": 33,
+    "Flutter/Mobile": 31,
+    "Fitness": 31,
+    "Photography": 21,
+    "Cooking": 17,
+    "Electronics/Maker": 13,
+    "3D Printing": 12,
+    "Music": 12,
+    "Gardening": 12,
+    "Whisky/Beer": 11,
+    "Smart Home": 10,
+    "Cycling": 4
+  },
+  "possible_names": {
+    "Gibson": 18,
+    "Forschung": 18,
+    "Windows": 18,
+    "Mail": 17,
+    "Meeting": 16,
+    "Lösung": 16,
+    "Integration": 15,
+    "Feedback": 15,
+    "Bild": 14,
+    "Poster": 14,
+    "Footwear": 14,
+    "Vorschläge": 13,
+    "Tipps": 13,
+    "Sensoren": 12,
+    "Zusammenfassung": 12,
+    "Konfiguration": 12,
+    "Insoles": 12,
+    "Problem": 12,
+    "Activity": 12,
+    "Fehler": 11
+  },
+  "non_work_titles_sample": [
+    "1.2 TSI Abgasfilter Degeneration",
+    "Fabrication Research Submission",
+    "Bachelor's Thesis Prep",
+    "Thesis Kickoff Meeting",
+    "Gibson Les Paul Deluxe Preis",
+    "Noise im Accelerometer",
+    "Heart rate sketch M5Stack",
+    "Workshop Beitrag Analyse",
+    "Workshop zu Sichtbarkeit",
+    "Posthumous AI Alignment",
+    "Ranking Mensch vs Computer",
+    "Notenkorrektur Anfrage",
+    "Wo ist Research Profil",
+    "Posthumous AI Alignment",
+    "AOE Zeitumrechnung",
+    "Posthumous AI Alignment",
+    "BiAlign Workshop CHI 2026",
+    "Keywords nach Auftauchen ordnen",
+    "SQL Abfrage Workshop",
+    "GitLab Seite hosten",
+    "Projektantrag erweitern",
+    "Datenbank .db ausführen",
+    "Projektgruppe CPHS Zugriff",
+    "Email polishing suggestions",
+    "PoHC Erfindungsbeschreibung",
+    "PDF Trend Analyse",
+    "Bachelor's Thesis Co-Supervision",
+    "Thesis Topic and Kickoff",
+    "Berichtsbewertungen Bachelor Informatik",
+    "Autoren extrahieren CSV",
+    "Berechnung von Formeln",
+    "Les Paul Deluxe Pickguards",
+    "Notenüberprüfung Anfrage",
+    "Shiba und Unternährung",
+    "Epstein und Bitcoin Fakten",
+    "Zusammenfassung eskalierender E-Mails",
+    "Roboterkontrolle und Sicherheit",
+    "70s Goldtop Pickguards",
+    "Schuhbestätigung Varianten",
+    "E-Mail Optimierung Vorschläge",
+    "Steckertyp Identifikation",
+    "iWOAR Locations Map",
+    "Priorisierung für Output",
+    "BibTeX Fehler bei Springer",
+    "Geburtstagsgrüße zum 70.",
+    "Statistiken und Grafiken",
+    "Top 10 Autoren Ranking",
+    "Skript zum Zählen von Autoren",
+    "Rückgaberecht Server Windows",
+    "Glucosole Anleitung PDF"
+  ],
+  "image_uploads": 716,
+  "file_uploads": 1,
+  "tools_used": {
+    "web.run": 4454,
+    "python": 1948,
+    "file_search": 1795,
+    "a8km123": 1281,
+    "t2uay3k.sj1i4kz": 610,
+    "myfiles_browser": 599,
+    "web.search": 414,
+    "browser.open": 369,
+    "web": 291,
+    "container.exec": 271,
+    "dalle.text2im": 240,
+    "canmore.update_textdoc": 142,
+    "browser.search": 129,
+    "canmore.create_textdoc": 119,
+    "browser.find": 63
+  },
+  "canvas_conversations": 89
+}

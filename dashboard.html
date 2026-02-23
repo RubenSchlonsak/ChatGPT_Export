@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT Knowledge Base – Analytics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #06080f;
+            --bg-secondary: #0d1117;
+            --bg-card: rgba(13, 17, 23, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --bg-glass-hover: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #475569;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-indigo: #6366f1;
+            --accent-pink: #ec4899;
+            --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #10b981);
+            --gradient-3: linear-gradient(135deg, #f59e0b, #f43f5e);
+            --gradient-4: linear-gradient(135deg, #8b5cf6, #ec4899);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Background ── */
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.08;
+            animation: orbFloat 25s ease-in-out infinite;
+        }
+
+        .bg-orbs .orb:nth-child(1) {
+            width: 700px;
+            height: 700px;
+            background: #3b82f6;
+            top: -15%;
+            left: -10%;
+            animation-duration: 28s;
+        }
+
+        .bg-orbs .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #8b5cf6;
+            top: 50%;
+            right: -8%;
+            animation-duration: 32s;
+            animation-delay: -8s;
+        }
+
+        .bg-orbs .orb:nth-child(3) {
+            width: 450px;
+            height: 450px;
+            background: #06b6d4;
+            bottom: -10%;
+            left: 25%;
+            animation-duration: 24s;
+            animation-delay: -12s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(40px, -40px) scale(1.08);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.92);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 2.5rem;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* ── Hero ── */
+        .hero {
+            text-align: center;
+            padding: 2.5rem 0 1.5rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 100px;
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-badge .pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #f1f5f9 0%, #64748b 40%, #f1f5f9 80%);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                background-position: 0% center;
+            }
+
+            50% {
+                background-position: 300% center;
+            }
+        }
+
+        .hero .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-top: 0.6rem;
+            font-weight: 300;
+        }
+
+        .hero .date-range {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            backdrop-filter: blur(16px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-glass-hover);
+        }
+
+        /* ── Metric Cards ── */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        @media(max-width:1100px) {
+            .metrics-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+            }
+        }
+
+        .metric-card .icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .metric-card .label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0.2rem 0;
+            line-height: 1;
+        }
+
+        .metric-card .detail {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .metric-card .glow-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+        }
+
+        @media(max-width:600px) {
+            .metric-card .value {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* ── Section Headers ── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin: 2.5rem 0 1.2rem;
+        }
+
+        .section-header .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .section-header .line {
+            flex: 1;
+            height: 1px;
+            background: var(--border-glass);
+        }
+
+        /* ── Charts ── */
+        .charts-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .charts-3col {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        @media(max-width:900px) {
+
+            .charts-2col,
+            .charts-3col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* ── Fun Facts Row ── */
+        .fun-facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        @media(max-width:1000px) {
+            .fun-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:500px) {
+            .fun-facts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fun-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .fun-card .emoji {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .fun-card .fun-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .fun-card .fun-label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+        }
+
+        .fun-card .fun-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        /* ── Topic Table ── */
+        .topic-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.4rem;
+        }
+
+        .topic-table th {
+            text-align: left;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 0 0.8rem 0.4rem;
+        }
+
+        .topic-table td {
+            padding: 0.9rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .topic-table tbody tr {
+            background: var(--bg-glass);
+            transition: all 0.2s ease;
+        }
+
+        .topic-table tbody tr:hover {
+            background: var(--bg-glass-hover);
+        }
+
+        .topic-table tbody tr td:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .topic-table tbody tr td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .topic-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .topic-tag .cdot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 0.2rem;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Word Cloud ── */
+        .word-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .word-cloud .word {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+            font-weight: 600;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+
+        .word-cloud .word:hover {
+            transform: scale(1.1);
+        }
+
+        /* ── Top Conversations ── */
+        .top-conv {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .top-conv:last-child {
+            border-bottom: none;
+        }
+
+        .top-conv .rank {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .top-conv .conv-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .top-conv .conv-chars {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+
+        /* ── Models ── */
+        .model-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .model-bar .model-name {
+            width: 130px;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .model-bar .model-track {
+            flex: 1;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .model-bar .model-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            padding-left: 8px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ── Profile ── */
+        .profile-card {
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media(max-width:768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .pi {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+            font-size: 0.85rem;
+        }
+
+        .pi .pil {
+            color: var(--text-muted);
+            min-width: 130px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .pi .piv {
+            color: var(--text-primary);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        /* ── Compression ── */
+        .compress-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+        }
+
+        .compress-num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+
+        .compress-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+            text-align: center;
+        }
+
+        .compress-arrow {
+            font-size: 1.8rem;
+            color: var(--accent-emerald);
+            animation: arrowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: translateX(10px);
+            }
+        }
+
+        .compress-badge {
+            padding: 0.8rem 1.2rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* ── Timeline ── */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .tl-entry {
+            padding: 1rem;
+            border-left: 3px solid;
+            padding-left: 1.2rem;
+            border-radius: 0 8px 8px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .tl-entry .tl-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .tl-entry .tl-text {
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            color: var(--text-secondary);
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .footer .gen-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ── Scroll Reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="container">
+
+        <!-- Hero -->
+        <header class="hero">
+            <div class="hero-badge"><span class="pulse"></span> Analytics Dashboard</div>
+            <h1>ChatGPT Knowledge Base</h1>
+            <p class="subtitle">630 Tage Forschung, Entwicklung & Promotion – auf einen Blick</p>
+            <p class="date-range">📅 27. Mai 2024 → 16. Februar 2026 · 2.172 Konversationen · 21.574 Nachrichten</p>
+        </header>
+
+        <!-- ─── KPIs ─── -->
+        <div class="metrics-grid reveal">
+            <div class="card metric-card">
+                <div class="icon" style="background:rgba(59,130,246,0.12);color:var(--accent-blue);">💬</div>
+                <div class="label">Konversationen</div>
+                <div class="value" style="color:var(--accent-blue);"><span class="counter" data-target="2172">0</span>
+                </div>
+                <div class="detail">Ø 3.4 / Tag</div>
+                <div class="glow-line" style="background:var(--gradient-1);"></div>
+            </div>
+            <div class="card metric-card">
+                <div class="icon" style="background:rgba(139,92,246,0.12);color:var(--accent-purple);">📨</div>
+                <div class="label">Nachrichten</div>
+                <div class="value" style="color:var(--accent-purple);"><span class="counter"
+                        data-target="21574">0</span></div>
+                <div class="detail">Ø 20 pro Konversation</div>
+                <div class="glow-line" style="background:var(--gradient-4);"></div>
+            </div>
+            <div class="card metric-card">
+                <div class="icon" style="background:rgba(6,182,212,0.12);color:var(--accent-cyan);">📝</div>
+                <div class="label">Zeichen gesamt</div>
+                <div class="value" style="color:var(--accent-cyan);"><span class="counter" data-target="39.2"
+                        data-suffix="M" data-decimals="1">0</span></div>
+                <div class="detail">≈ 6.5 Mio Wörter</div>
+                <div class="glow-line" style="background:var(--gradient-2);"></div>
+            </div>
+            <div class="card metric-card">
+                <div class="icon" style="background:rgba(16,185,129,0.12);color:var(--accent-emerald);">🔥</div>
+                <div class="label">Längste Streak</div>
+                <div class="value" style="color:var(--accent-emerald);"><span class="counter" data-target="84">0</span>
+                </div>
+                <div class="detail">Tage am Stück aktiv</div>
+                <div class="glow-line" style="background:linear-gradient(135deg,#10b981,#06b6d4);"></div>
+            </div>
+            <div class="card metric-card">
+                <div class="icon" style="background:rgba(245,158,11,0.12);color:var(--accent-amber);">📅</div>
+                <div class="label">Aktive Tage</div>
+                <div class="value" style="color:var(--accent-amber);"><span class="counter" data-target="494">0</span>
+                </div>
+                <div class="detail">von 630 Tagen (78%)</div>
+                <div class="glow-line" style="background:var(--gradient-3);"></div>
+            </div>
+            <div class="card metric-card">
+                <div class="icon" style="background:rgba(244,63,94,0.12);color:var(--accent-rose);">🏆</div>
+                <div class="label">Rekordtag</div>
+                <div class="value" style="color:var(--accent-rose); font-size:1.4rem;">26.03.25</div>
+                <div class="detail">20 Konversationen</div>
+                <div class="glow-line" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);"></div>
+            </div>
+        </div>
+
+        <!-- ─── Fun Fact Cards ─── -->
+        <div class="fun-facts reveal">
+            <div class="card fun-card">
+                <div class="emoji">📚</div>
+                <div class="fun-value" style="color:var(--accent-blue);">~13.000</div>
+                <div class="fun-label">Seiten Text</div>
+                <div class="fun-sub">Wenn man alles ausdrucken würde</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">⏱️</div>
+                <div class="fun-value" style="color:var(--accent-purple);">569</div>
+                <div class="fun-label">Max. Nachrichten in einer Konversation</div>
+                <div class="fun-sub">„Intelligenter Sicherheitsschuh SAFE"</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">🌙</div>
+                <div class="fun-value" style="color:var(--accent-cyan);">08–10 Uhr</div>
+                <div class="fun-label">Produktivste Stunden</div>
+                <div class="fun-sub">544 Konversationen gestartet</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">💪</div>
+                <div class="fun-value" style="color:var(--accent-emerald);">78%</div>
+                <div class="fun-label">Aktivitätsrate</div>
+                <div class="fun-sub">494 von 630 Tagen aktiv</div>
+            </div>
+        </div>
+
+        <!-- ─── Monthly + Donut Charts ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-blue);"></div>
+            <h2>Konversationen pro Monat</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal" style="padding:1.5rem;">
+            <div style="position:relative;height:320px;">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- ─── Hourly + Weekday + Donut ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-purple);"></div>
+            <h2>Nutzungsverhalten</h2>
+            <div class="line"></div>
+        </div>
+        <div class="charts-3col reveal">
+            <div class="card">
+                <h3>⏰ Aktivität nach Uhrzeit</h3>
+                <div style="position:relative;height:220px;"><canvas id="hourlyChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>📆 Aktivität nach Wochentag</h3>
+                <div style="position:relative;height:220px;"><canvas id="weekdayChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>📊 Themenverteilung</h3>
+                <div style="position:relative;height:220px;"><canvas id="topicDonut"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ─── GPT Models Used ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-cyan);"></div>
+            <h2>Verwendete GPT-Modelle</h2>
+            <div class="line"></div>
+        </div>
+        <div class="charts-2col reveal">
+            <div class="card" id="modelsCard">
+                <h3>Nachrichten pro Modell</h3>
+                <div id="modelBars"></div>
+            </div>
+            <div class="card">
+                <h3>📊 Modellverteilung</h3>
+                <div style="position:relative;height:260px;"><canvas id="modelDonut"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ─── Top Keywords ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-amber);"></div>
+            <h2>Häufigste Themen-Keywords</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <div class="word-cloud" id="wordCloud"></div>
+        </div>
+
+        <!-- ─── Topic Breakdown ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-emerald);"></div>
+            <h2>Themencluster – Extrahierte Kontextdateien</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal" style="overflow-x:auto;">
+            <table class="topic-table">
+                <thead>
+                    <tr>
+                        <th>Thema</th>
+                        <th>Konversationen</th>
+                        <th>Dateigröße</th>
+                        <th style="min-width:180px">Anteil</th>
+                    </tr>
+                </thead>
+                <tbody id="topicTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- ─── Top 5 Longest Conversations ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-rose);"></div>
+            <h2>Top 5 – Längste Konversationen</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal" id="topConvCard"></div>
+
+        <!-- ─── Text Volume ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-indigo);"></div>
+            <h2>Textvolumen</h2>
+            <div class="line"></div>
+        </div>
+        <div class="charts-2col reveal">
+            <div class="card" style="display:flex; align-items:center; gap:1.5rem; padding:2rem;">
+                <div style="font-size:2.5rem;">🧑‍💻</div>
+                <div>
+                    <div
+                        style="font-size:2.2rem; font-weight:800; font-family:'JetBrains Mono',monospace; color:var(--accent-cyan);">
+                        8.8 Mio</div>
+                    <div style="font-size:0.85rem; color:var(--text-secondary);">Zeichen (User-Eingaben)</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem;">9.109 Nachrichten · Ø
+                        964 Zeichen/Msg</div>
+                </div>
+            </div>
+            <div class="card" style="display:flex; align-items:center; gap:1.5rem; padding:2rem;">
+                <div style="font-size:2.5rem;">🤖</div>
+                <div>
+                    <div
+                        style="font-size:2.2rem; font-weight:800; font-family:'JetBrains Mono',monospace; color:var(--accent-purple);">
+                        30.4 Mio</div>
+                    <div style="font-size:0.85rem; color:var(--text-secondary);">Zeichen (Assistant-Antworten)</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem;">12.465 Nachrichten · Ø
+                        2.441 Zeichen/Msg</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Researcher Profile ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-pink);"></div>
+            <h2>Forscherprofil</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card profile-card reveal">
+            <div class="profile-grid">
+                <div>
+                    <h3>👨‍🔬 Akademisches Profil</h3>
+                    <div class="pi"><span class="pil">Position</span><span class="piv">Wiss. Mitarbeiter / LfbA · TH
+                            Lübeck</span></div>
+                    <div class="pi"><span class="pil">Promotion</span><span class="piv">Edge-AI für HAR mit Smart
+                            Insoles</span></div>
+                    <div class="pi"><span class="pil">Hardware</span><span class="piv">ESP32-S3, BMI270, LSM6DSV16X,
+                            MPR121</span></div>
+                    <div class="pi"><span class="pil">Prototypen</span><span class="piv">SurfSole, ATS Insole, Kap.
+                            Sensorfolie</span></div>
+                    <div class="pi"><span class="pil">Lehre</span><span class="piv">Computernetze, Programmieren,
+                            HCI</span></div>
+                    <div class="pi"><span class="pil">Betreuung</span><span class="piv">BSc/MSc zu HAR, Smart Footwear,
+                            Edge-AI</span></div>
+                </div>
+                <div>
+                    <h3>🎯 Ziel-Konferenzen</h3>
+                    <div class="tag-row">
+                        <span class="tag"
+                            style="color:var(--accent-blue);border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08);">IMWUT
+                            / UbiComp</span>
+                        <span class="tag"
+                            style="color:var(--accent-purple);border-color:rgba(139,92,246,0.3);background:rgba(139,92,246,0.08);">CHI</span>
+                        <span class="tag"
+                            style="color:var(--accent-cyan);border-color:rgba(6,182,212,0.3);background:rgba(6,182,212,0.08);">iWOAR</span>
+                        <span class="tag"
+                            style="color:var(--accent-emerald);border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);">DIS</span>
+                        <span class="tag"
+                            style="color:var(--accent-amber);border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.08);">ISWC</span>
+                    </div>
+                    <h3 style="margin-top:1.5rem;">🔬 Forschungsthemen</h3>
+                    <div class="tag-row">
+                        <span class="tag"
+                            style="color:var(--accent-rose);border-color:rgba(244,63,94,0.3);background:rgba(244,63,94,0.08);">Edge-AI</span>
+                        <span class="tag"
+                            style="color:#a78bfa;border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.08);">TinyML</span>
+                        <span class="tag"
+                            style="color:var(--accent-cyan);border-color:rgba(6,182,212,0.3);background:rgba(6,182,212,0.08);">HAR</span>
+                        <span class="tag"
+                            style="color:var(--accent-emerald);border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);">Smart
+                            Footwear</span>
+                        <span class="tag"
+                            style="color:var(--accent-amber);border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.08);">Capacitive
+                            Sensing</span>
+                        <span class="tag"
+                            style="color:var(--accent-blue);border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08);">Sturzerkennung</span>
+                        <span class="tag"
+                            style="color:var(--accent-indigo);border-color:rgba(99,102,241,0.3);background:rgba(99,102,241,0.08);">Federated
+                            Learning</span>
+                        <span class="tag"
+                            style="color:var(--accent-pink);border-color:rgba(236,72,153,0.3);background:rgba(236,72,153,0.08);">Sensor-Integration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Compression ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-emerald);"></div>
+            <h2>Komprimierung → LLM-Kontext</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal" style="padding:2rem;">
+            <div class="compress-row">
+                <div>
+                    <div class="compress-num" style="color:var(--text-muted);">284.7 MB</div>
+                    <div class="compress-label">Original JSON</div>
+                </div>
+                <div class="compress-arrow">→</div>
+                <div>
+                    <div class="compress-num" style="color:var(--accent-emerald);">30.6 MB</div>
+                    <div class="compress-label">Markdown-Kontext</div>
+                </div>
+                <div class="compress-badge">
+                    <div
+                        style="font-size:2rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--accent-emerald);">
+                        89.2%</div>
+                    <div style="font-size:0.72rem;color:var(--accent-emerald);font-weight:600;">REDUKTION</div>
+                </div>
+            </div>
+            <div
+                style="margin-top:1.5rem;height:10px;background:rgba(255,255,255,0.04);border-radius:5px;overflow:hidden;position:relative;">
+                <div id="compressionBar"
+                    style="width:0;height:100%;background:var(--gradient-2);border-radius:5px;transition:width 2s cubic-bezier(0.22,1,0.36,1);">
+                </div>
+            </div>
+            <div
+                style="display:flex;justify-content:space-between;margin-top:0.4rem;font-size:0.68rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">
+                <span>0 MB</span><span>↑ 30.6 MB</span><span>284.7 MB</span>
+            </div>
+        </div>
+
+        <!-- ─── Timeline ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-amber);"></div>
+            <h2>Forschungs-Timeline</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <div class="timeline-grid" id="timelineGrid"></div>
+        </div>
+
+        <!-- ─── Activity Heatmap ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-rose);"></div>
+            <h2>Aktivitäts-Heatmap (Wochentag × Uhrzeit)</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal" style="padding:1.5rem;overflow-x:auto;">
+            <div id="heatmapContainer" style="min-width:700px;"></div>
+        </div>
+
+        <!-- ─── Technology Radar ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-cyan);"></div>
+            <h2>Technologie-Stack (Konversationen)</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <div style="position:relative;height:360px;"><canvas id="techChart"></canvas></div>
+        </div>
+
+        <!-- ─── Language + Length + Session Duration ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-indigo);"></div>
+            <h2>Weitere Insights</h2>
+            <div class="line"></div>
+        </div>
+        <div class="charts-3col reveal">
+            <div class="card">
+                <h3>🌐 Sprachverteilung</h3>
+                <div style="position:relative;height:240px;"><canvas id="langChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>📏 Konversationslänge (Nachrichten)</h3>
+                <div style="position:relative;height:240px;"><canvas id="lengthChart"></canvas></div>
+            </div>
+            <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+                <h3>⏱️ Session-Dauer</h3>
+                <div style="text-align:center;padding:1rem 0;">
+                    <div
+                        style="font-size:2.8rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--accent-amber);">
+                        49.2 min</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.3rem;">Durchschnitt pro
+                        Session</div>
+                </div>
+                <div style="text-align:center;padding:0.5rem 0;">
+                    <div
+                        style="font-size:1.8rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--text-muted);">
+                        3.7 min</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem;">Median (viele kurze Fragen)
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;">
+                    <div style="text-align:center;">
+                        <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-blue);">84%</div>
+                        <div style="font-size:0.7rem;color:var(--text-muted);">Werktags</div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-purple);">16%</div>
+                        <div style="font-size:0.7rem;color:var(--text-muted);">Wochenende</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── More Fun Stats ─── -->
+        <div class="fun-facts reveal" style="margin-top:1.5rem;">
+            <div class="card fun-card">
+                <div class="emoji">💻</div>
+                <div class="fun-value" style="color:var(--accent-cyan);">125</div>
+                <div class="fun-label">Code-Konversationen</div>
+                <div class="fun-sub">Debugging, Scripting, Implementierung</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">🔬</div>
+                <div class="fun-value" style="color:var(--accent-purple);">1.063</div>
+                <div class="fun-label">Tiefe Konversationen</div>
+                <div class="fun-sub">>3 User-Nachrichten (49%)</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">📊</div>
+                <div class="fun-value" style="color:var(--accent-amber);">69</div>
+                <div class="fun-label">Konv. in bester Woche</div>
+                <div class="fun-sub">KW 30 / 2025 (Juli)</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">🏷️</div>
+                <div class="fun-value" style="color:var(--accent-rose);">26.1</div>
+                <div class="fun-label">Ø Titellänge (Zeichen)</div>
+                <div class="fun-sub">Kurze, prägnante Titel</div>
+            </div>
+        </div>
+
+        <!-- ─── Model Evolution ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-purple);"></div>
+            <h2>Modell-Evolution über Zeit</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal" style="padding:1.5rem;">
+            <div style="position:relative;height:340px;"><canvas id="modelEvolutionChart"></canvas></div>
+        </div>
+
+        <!-- ─── DER MENSCH DAHINTER ─── -->
+        <div class="section-header reveal">
+            <div class="dot" style="background:var(--accent-pink);"></div>
+            <h2>🧑 Der Mensch hinter den Daten</h2>
+            <div class="line"></div>
+        </div>
+
+        <!-- Personal Identity Card -->
+        <div class="card reveal profile-card" style="border-radius:20px;padding:2rem;">
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+                <div
+                    style="width:56px;height:56px;border-radius:16px;background:var(--gradient-1);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">
+                    👨‍💻</div>
+                <div>
+                    <div style="font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">Forscher, Maker, Surfer,
+                        Gitarrist</div>
+                    <div style="font-size:0.85rem;color:var(--text-secondary);">Edge-AI Doktorand · TH Lübeck ·
+                        Shiba-Besitzer ☕ Kaffeeliebhaber</div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;">
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,0.02);border-radius:12px;">
+                    <div style="font-size:1.6rem;">🏄</div>
+                    <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-blue);">33</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Surf-Konversationen</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,0.02);border-radius:12px;">
+                    <div style="font-size:1.6rem;">🎸</div>
+                    <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-amber);">29</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Gibson/Fender Chats</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,0.02);border-radius:12px;">
+                    <div style="font-size:1.6rem;">☕</div>
+                    <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-emerald);">47</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Kaffee/Tee Konv.</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,0.02);border-radius:12px;">
+                    <div style="font-size:1.6rem;">🐶</div>
+                    <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-rose);">80</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Haustier-Konversationen</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,0.02);border-radius:12px;">
+                    <div style="font-size:1.6rem;">🏠</div>
+                    <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-cyan);">146</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Beziehung & Soziales</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,0.02);border-radius:12px;">
+                    <div style="font-size:1.6rem;">📸</div>
+                    <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent-purple);">716</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Bilder hochgeladen</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hobbies + Usage Pattern -->
+        <div class="charts-2col reveal" style="margin-top:1.2rem;">
+            <div class="card">
+                <h3>🎯 Hobbys & Interessen (Konversationen)</h3>
+                <div style="position:relative;height:340px;"><canvas id="hobbyChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>🎯 Wie nutzt du ChatGPT?</h3>
+                <div style="position:relative;height:340px;"><canvas id="usagePatternChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Personal Life Categories + Tool Usage -->
+        <div class="charts-2col reveal" style="margin-top:1.2rem;">
+            <div class="card">
+                <h3>📂 Lebensbereiche (auch Privates!)</h3>
+                <div style="position:relative;height:400px;"><canvas id="lifeCatChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>🔧 ChatGPT Tools & Features</h3>
+                <div style="position:relative;height:400px;"><canvas id="toolChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Night Owl & Spotify -->
+        <div class="fun-facts reveal" style="margin-top:1.2rem;">
+            <div class="card fun-card">
+                <div class="emoji">🌙</div>
+                <div class="fun-value" style="color:var(--accent-indigo);">27</div>
+                <div class="fun-label">Nacht-Sessions</div>
+                <div class="fun-sub">23–05 Uhr – Nachts am grübeln</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">🎨</div>
+                <div class="fun-value" style="color:var(--accent-pink);">240</div>
+                <div class="fun-label">DALL-E Bilder</div>
+                <div class="fun-sub">Kreative Bildgenerierungen</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">📝</div>
+                <div class="fun-value" style="color:var(--accent-cyan);">89</div>
+                <div class="fun-label">Canvas-Sessions</div>
+                <div class="fun-sub">Gemeinsames Editieren</div>
+            </div>
+            <div class="card fun-card">
+                <div class="emoji">🎵</div>
+                <div class="fun-value" style="color:var(--accent-emerald);">295K</div>
+                <div class="fun-label">Spotify-Analyse</div>
+                <div class="fun-sub">Größter Musik-Chat (295.803 Zeichen)</div>
+            </div>
+        </div>
+
+        <!-- Fun Personal Highlights Card -->
+        <div class="card reveal" style="margin-top:1.2rem;padding:1.5rem;border-radius:20px;">
+            <h3 style="color:var(--text-primary);font-size:1.1rem;margin-bottom:1rem;">🌟 Persönliche Highlights aus
+                2.172 Konversationen</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+                <div
+                    style="padding:1rem;background:rgba(59,130,246,0.05);border-radius:12px;border-left:3px solid var(--accent-blue);">
+                    <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Späteste Nacht</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">04:35 Uhr – „Denys Matthies Einschätzung“
+                        (28. Jan 2026)</div>
+                </div>
+                <div
+                    style="padding:1rem;background:rgba(139,92,246,0.05);border-radius:12px;border-left:3px solid var(--accent-purple);">
+                    <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Längster Chat</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">1.29 Mio Zeichen – „Intelligenter
+                        Sicherheitsschuh SAFE“ (320 Msgs!)</div>
+                </div>
+                <div
+                    style="padding:1rem;background:rgba(16,185,129,0.05);border-radius:12px;border-left:3px solid var(--accent-emerald);">
+                    <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Gibson Les Paul Fan</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">29 Konv. über Gitarren – Gibson Les Paul
+                        Deluxe, Pickguards, Fender Custom Shop</div>
+                </div>
+                <div
+                    style="padding:1rem;background:rgba(245,158,11,0.05);border-radius:12px;border-left:3px solid var(--accent-amber);">
+                    <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Spotify-Analyse</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Komplette Musikgeschmack-Evaluierung mit
+                        CSV-Import – „Mein Herz...“</div>
+                </div>
+                <div
+                    style="padding:1rem;background:rgba(236,72,153,0.05);border-radius:12px;border-left:3px solid var(--accent-pink);">
+                    <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Shiba-Besitzer 🐶</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">„Hund heult wegen Hündin“, „Shiba und
+                        Unternährung“ – 80 Haustier-Konv.</div>
+                </div>
+                <div
+                    style="padding:1rem;background:rgba(6,182,212,0.05);border-radius:12px;border-left:3px solid var(--accent-cyan);">
+                    <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem;">Maker-Spirit</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">3D-Druck (12), Löten (13),
+                        Holzbearbeitung, Bündabrichten – alles selbst gemacht</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>ChatGPT Knowledge Base · Analytics Dashboard · TH Lübeck</p>
+            <p class="gen-time">Generiert am 18.02.2026 · Daten: conversations.json (284.7 MB, 2.172 Konversationen)</p>
+        </footer>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════ DATA
+        const monthlyLabels = ["2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02"];
+        const monthlyValues = [1, 14, 38, 26, 47, 77, 57, 60, 112, 109, 117, 204, 158, 140, 193, 135, 119, 106, 100, 98, 163, 98];
+
+        const hourlyValues = [2, 4, 1, 1, 1, 19, 25, 53, 271, 273, 217, 176, 135, 149, 124, 89, 104, 94, 87, 94, 100, 83, 52, 18];
+        const weekdayValues = [430, 390, 344, 368, 298, 168, 174];
+
+        const topicData = [
+            { name: "Edge-AI & HAR", file: "01", convs: 730, size: 6962011, color: "#3b82f6" },
+            { name: "Smart Insoles", file: "02", convs: 456, size: 4364986, color: "#06b6d4" },
+            { name: "Paper & Publikationen", file: "03", convs: 630, size: 5370092, color: "#8b5cf6" },
+            { name: "Sensor-Hardware", file: "04", convs: 753, size: 7766891, color: "#10b981" },
+            { name: "Promotion & Diss.", file: "05", convs: 133, size: 1301395, color: "#f59e0b" },
+            { name: "Lehre & Betreuung", file: "06", convs: 180, size: 1806515, color: "#f43f5e" },
+            { name: "Forschungsideen", file: "07", convs: 70, size: 913567, color: "#a78bfa" },
+            { name: "Infrastruktur", file: "08", convs: 184, size: 2355142, color: "#2dd4bf" },
+            { name: "Projektanträge", file: "09", convs: 52, size: 718177, color: "#fbbf24" },
+            { name: "Kommunikation", file: "10", convs: 44, size: 186243, color: "#fb7185" },
+            { name: "Sonstiges", file: "11", convs: 50, size: 311091, color: "#94a3b8" },
+        ];
+
+        // ─── NEW DATA ───
+        const heatmapData = { "0-0": 0, "0-1": 0, "0-2": 0, "0-3": 0, "0-4": 0, "0-5": 1, "0-6": 4, "0-7": 8, "0-8": 66, "0-9": 55, "0-10": 47, "0-11": 24, "0-12": 23, "0-13": 25, "0-14": 32, "0-15": 22, "0-16": 12, "0-17": 23, "0-18": 13, "0-19": 24, "0-20": 26, "0-21": 14, "0-22": 7, "0-23": 4, "1-0": 0, "1-1": 0, "1-2": 0, "1-3": 0, "1-4": 0, "1-5": 6, "1-6": 2, "1-7": 5, "1-8": 61, "1-9": 52, "1-10": 40, "1-11": 41, "1-12": 27, "1-13": 36, "1-14": 24, "1-15": 15, "1-16": 20, "1-17": 18, "1-18": 10, "1-19": 14, "1-20": 8, "1-21": 8, "1-22": 3, "1-23": 0, "2-0": 0, "2-1": 0, "2-2": 0, "2-3": 0, "2-4": 1, "2-5": 4, "2-6": 5, "2-7": 9, "2-8": 31, "2-9": 48, "2-10": 24, "2-11": 28, "2-12": 30, "2-13": 32, "2-14": 19, "2-15": 15, "2-16": 17, "2-17": 7, "2-18": 14, "2-19": 18, "2-20": 22, "2-21": 11, "2-22": 8, "2-23": 1, "3-0": 1, "3-1": 0, "3-2": 0, "3-3": 0, "3-4": 0, "3-5": 3, "3-6": 5, "3-7": 6, "3-8": 54, "3-9": 41, "3-10": 47, "3-11": 28, "3-12": 25, "3-13": 25, "3-14": 26, "3-15": 16, "3-16": 20, "3-17": 13, "3-18": 16, "3-19": 10, "3-20": 13, "3-21": 10, "3-22": 6, "3-23": 3, "4-0": 1, "4-1": 3, "4-2": 1, "4-3": 0, "4-4": 0, "4-5": 4, "4-6": 4, "4-7": 16, "4-8": 38, "4-9": 45, "4-10": 32, "4-11": 31, "4-12": 9, "4-13": 14, "4-14": 8, "4-15": 6, "4-16": 19, "4-17": 10, "4-18": 7, "4-19": 6, "4-20": 11, "4-21": 22, "4-22": 8, "4-23": 3, "5-0": 0, "5-1": 0, "5-2": 0, "5-3": 0, "5-4": 0, "5-5": 0, "5-6": 2, "5-7": 5, "5-8": 13, "5-9": 17, "5-10": 16, "5-11": 11, "5-12": 7, "5-13": 7, "5-14": 5, "5-15": 6, "5-16": 4, "5-17": 12, "5-18": 6, "5-19": 12, "5-20": 12, "5-21": 11, "5-22": 17, "5-23": 5, "6-0": 0, "6-1": 1, "6-2": 0, "6-3": 1, "6-4": 0, "6-5": 1, "6-6": 3, "6-7": 4, "6-8": 8, "6-9": 15, "6-10": 11, "6-11": 13, "6-12": 14, "6-13": 10, "6-14": 10, "6-15": 9, "6-16": 12, "6-17": 11, "6-18": 21, "6-19": 10, "6-20": 8, "6-21": 7, "6-22": 3, "6-23": 2 };
+
+        const techData = [
+            { name: "BLE/Bluetooth", count: 226, color: "#3b82f6" },
+            { name: "IMU-Sensoren", count: 106, color: "#8b5cf6" },
+            { name: "ESP32", count: 89, color: "#06b6d4" },
+            { name: "LaTeX", count: 72, color: "#10b981" },
+            { name: "Git/GitHub", count: 63, color: "#f59e0b" },
+            { name: "Docker/DevOps", count: 58, color: "#f43f5e" },
+            { name: "Capacitive", count: 52, color: "#a78bfa" },
+            { name: "Machine Learning", count: 46, color: "#2dd4bf" },
+            { name: "Arduino", count: 35, color: "#fbbf24" },
+            { name: "Python", count: 33, color: "#fb7185" },
+            { name: "Flutter", count: 26, color: "#6366f1" },
+            { name: "CAD/3D-Druck", count: 19, color: "#ec4899" },
+            { name: "React/Web", count: 18, color: "#94a3b8" },
+            { name: "PCB/Elektronik", count: 8, color: "#64748b" },
+        ];
+
+        const langData = { de: 1330, en: 514, mixed: 328 };
+        const lengthData = { "1-5": 558, "6-10": 638, "11-20": 450, "21-50": 342, "51-100": 117, "100+": 67 };
+
+        const modelEvolution = {
+            labels: ["Mai'24", "Jun'24", "Jul'24", "Aug'24", "Sep'24", "Okt'24", "Nov'24", "Dez'24", "Jan'25", "Feb'25", "Mär'25", "Apr'25", "Mai'25", "Jun'25", "Jul'25", "Aug'25", "Sep'25", "Okt'25", "Nov'25", "Dez'25", "Jan'26", "Feb'26"],
+            series: {
+                "gpt-4o": [10, 68, 189, 15, 310, 562, 407, 568, 620, 225, 494, 1071, 529, 554, 901, 137, 0, 0, 0, 0, 0, 0],
+                "o1/o1-mini": [0, 0, 0, 0, 101, 95, 112, 197, 311, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "o3-mini": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1516, 515, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "o3": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1301, 2272, 2253, 5277, 1352, 0, 0, 0, 0, 0, 0],
+                "o4-mini": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1835, 1329, 282, 322, 294, 0, 0, 0, 0, 0, 0],
+                "gpt-5": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1656, 2409, 2069, 2893, 1270, 0, 0],
+                "gpt-5-2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 783, 2858, 2614],
+            }
+        };
+
+        const modelData = [
+            { name: "o3", count: 12455, color: "#3b82f6" },
+            { name: "gpt-4o", count: 6660, color: "#8b5cf6" },
+            { name: "gpt-5-thinking", count: 6060, color: "#06b6d4" },
+            { name: "o4-mini-high", count: 3169, color: "#10b981" },
+            { name: "gpt-5-2", count: 3159, color: "#f59e0b" },
+            { name: "gpt-5-2-thinking", count: 3092, color: "#f43f5e" },
+            { name: "o3-mini-high", count: 1867, color: "#a78bfa" },
+            { name: "gpt-5", count: 1630, color: "#2dd4bf" },
+        ];
+
+        const keywords = { "har": 147, "für": 138, "edge": 134, "paper": 84, "esp32": 58, "mit": 55, "smart": 42, "erklärung": 37, "imu": 36, "erstellen": 34, "ble": 32, "bewertung": 31, "latex": 30, "sensor": 30, "research": 29, "new": 26, "chat": 26, "design": 26, "app": 24, "ideen": 24, "review": 24, "insole": 23, "request": 22, "overview": 21, "anfrage": 20, "setup": 20, "fehlerbehebung": 20, "thesis": 19, "analyse": 19, "code": 19 };
+
+        const top5Convs = [
+            { chars: 1293767, title: "Intelligenter Sicherheitsschuh SAFE" },
+            { chars: 485409, title: "Edge HAR Models Overview" },
+            { chars: 433373, title: "ESP32 IMU BLE Integration" },
+            { chars: 415308, title: "Pip und pyserial installieren" },
+            { chars: 346670, title: "HAR Datenaufzeichnung mit ESP32" },
+        ];
+
+        const timeline = [
+            { period: "Jul – Sep 2024", text: "Smart Shoe / SurfSole Prototyping, erste Paper-Entwürfe", color: "#3b82f6" },
+            { period: "Okt – Dez 2024", text: "Edge-AI HAR Literaturreview, ESP32 BLE, Flutter App", color: "#8b5cf6" },
+            { period: "Jan – Mär 2025", text: "IMWUT-Einreichung, Taxonomie, Edge-AI Schwerpunkt", color: "#06b6d4" },
+            { period: "Apr – Jun 2025", text: "Survey Paper, Smart Footwear Marktanalyse", color: "#10b981" },
+            { period: "Jul – Sep 2025", text: "iWOAR Paper, Prototypen-Verbesserung, Poster", color: "#f59e0b" },
+            { period: "Okt – Dez 2025", text: "CHI Submission, Kapazitive Sensoren, Sturzerkennung", color: "#f43f5e" },
+            { period: "Jan – Feb 2026", text: "CHI Poster, Fabrication Research, AktiDia Paper", color: "#6366f1" },
+        ];
+
+        // ═══════════════════════════════════════════════════════════ CHARTS
+        const chartDefaults = {
+            color: '#64748b',
+            font: { family: 'JetBrains Mono', size: 10 },
+        };
+
+        function fmtMonth(label) {
+            const [y, m] = label.split('-');
+            const names = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+            return names[+m - 1] + "'" + y.slice(2);
+        }
+
+        function createMonthlyChart() {
+            const ctx = document.getElementById('monthlyChart').getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, ctx.canvas.width, 0);
+            grad.addColorStop(0, 'rgba(59,130,246,0.8)');
+            grad.addColorStop(0.5, 'rgba(139,92,246,0.8)');
+            grad.addColorStop(1, 'rgba(6,182,212,0.8)');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: monthlyLabels.map(fmtMonth),
+                    datasets: [{
+                        data: monthlyValues,
+                        backgroundColor: monthlyValues.map((v, i) => {
+                            const t = i / (monthlyValues.length - 1);
+                            const r = Math.round(59 + t * (6 - 59));
+                            const g = Math.round(130 + t * (182 - 130));
+                            const b = Math.round(246 + t * (212 - 246));
+                            return `rgba(${r},${g},${b},0.75)`;
+                        }),
+                        borderRadius: 6,
+                        borderSkipped: false,
+                        barPercentage: 0.7,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }, tooltip: {
+                            backgroundColor: 'rgba(13,17,23,0.95)', titleColor: '#e2e8f0', bodyColor: '#94a3b8',
+                            borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, cornerRadius: 8,
+                            padding: 10, titleFont: { family: 'Inter', weight: '600' }, bodyFont: { family: 'JetBrains Mono' }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { ...chartDefaults, maxRotation: 45, minRotation: 45 } },
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function createHourlyChart() {
+            const ctx = document.getElementById('hourlyChart').getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
+            grad.addColorStop(0, 'rgba(139,92,246,0.5)');
+            grad.addColorStop(1, 'rgba(139,92,246,0.02)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({ length: 24 }, (_, i) => i + 'h'),
+                    datasets: [{
+                        data: hourlyValues,
+                        borderColor: '#8b5cf6',
+                        backgroundColor: grad,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#8b5cf6',
+                        pointBorderWidth: 0,
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { ...chartDefaults, maxTicksLimit: 12 } },
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function createWeekdayChart() {
+            const ctx = document.getElementById('weekdayChart').getContext('2d');
+            const days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+            const colors = weekdayValues.map(v => v > 300 ? '#3b82f6cc' : v > 200 ? '#6366f1aa' : '#94a3b888');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{ data: weekdayValues, backgroundColor: colors, borderRadius: 8, borderSkipped: false }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: chartDefaults },
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function createTopicDonut() {
+            const ctx = document.getElementById('topicDonut').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: topicData.map(t => t.name),
+                    datasets: [{
+                        data: topicData.map(t => t.size),
+                        backgroundColor: topicData.map(t => t.color + 'cc'),
+                        borderColor: '#06080f', borderWidth: 2, hoverOffset: 6,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '55%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function createModelDonut() {
+            const ctx = document.getElementById('modelDonut').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: modelData.map(m => m.name),
+                    datasets: [{
+                        data: modelData.map(m => m.count),
+                        backgroundColor: modelData.map(m => m.color + 'cc'),
+                        borderColor: '#06080f', borderWidth: 2, hoverOffset: 6,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '55%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#94a3b8', font: { size: 9, family: 'Inter' }, padding: 6, usePointStyle: true, pointStyleWidth: 6 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════ DOM BUILD
+        function buildModelBars() {
+            const container = document.getElementById('modelBars');
+            const maxCount = modelData[0].count;
+            modelData.forEach(m => {
+                const pct = (m.count / maxCount * 100).toFixed(0);
+                const div = document.createElement('div');
+                div.className = 'model-bar';
+                div.innerHTML = `
+            <div class="model-name">${m.name}</div>
+            <div class="model-track">
+                <div class="model-fill" style="background:${m.color};width:0;" data-width="${pct}%">${m.count.toLocaleString('de-DE')}</div>
+            </div>`;
+                container.appendChild(div);
+            });
+        }
+
+        function buildTopicTable() {
+            const tbody = document.getElementById('topicTableBody');
+            const maxSize = Math.max(...topicData.map(t => t.size));
+            topicData.forEach(t => {
+                const sizeMB = (t.size / 1024 / 1024).toFixed(1);
+                const pct = (t.size / maxSize * 100).toFixed(0);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+            <td><span class="topic-tag"><span class="cdot" style="background:${t.color}"></span>${t.name}</span></td>
+            <td class="mono" style="color:var(--text-secondary)">${t.convs}</td>
+            <td class="mono" style="font-weight:600">${sizeMB} MB</td>
+            <td><div class="bar-bg"><div class="bar-fill" style="background:${t.color}" data-width="${pct}%"></div></div></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function buildWordCloud() {
+            const container = document.getElementById('wordCloud');
+            const maxFreq = Math.max(...Object.values(keywords));
+            const colors = ['#3b82f6', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#6366f1', '#ec4899', '#a78bfa', '#2dd4bf'];
+            let i = 0;
+            for (const [word, freq] of Object.entries(keywords)) {
+                const scale = 0.65 + (freq / maxFreq) * 0.55;
+                const c = colors[i % colors.length]; i++;
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.textContent = word;
+                span.style.fontSize = `${scale}rem`;
+                span.style.color = c;
+                span.style.borderColor = c + '40';
+                span.style.background = c + '12';
+                container.appendChild(span);
+            }
+        }
+
+        function buildTopConvs() {
+            const card = document.getElementById('topConvCard');
+            const rankColors = ['#f59e0b', '#94a3b8', '#cd7f32', '#64748b', '#64748b'];
+            const rankBgs = ['rgba(245,158,11,0.15)', 'rgba(148,163,184,0.12)', 'rgba(205,127,50,0.12)', 'rgba(100,116,139,0.08)', 'rgba(100,116,139,0.08)'];
+            top5Convs.forEach((c, i) => {
+                const div = document.createElement('div');
+                div.className = 'top-conv';
+                div.innerHTML = `
+            <div class="rank" style="background:${rankBgs[i]};color:${rankColors[i]}">#${i + 1}</div>
+            <div class="conv-title">${c.title}</div>
+            <div class="conv-chars">${(c.chars / 1000).toFixed(0)}K chars</div>`;
+                card.appendChild(div);
+            });
+        }
+
+        function buildTimeline() {
+            const grid = document.getElementById('timelineGrid');
+            timeline.forEach(t => {
+                const div = document.createElement('div');
+                div.className = 'tl-entry';
+                div.style.borderLeftColor = t.color;
+                div.innerHTML = `<div class="tl-date" style="color:${t.color}">${t.period}</div><div class="tl-text">${t.text}</div>`;
+                grid.appendChild(div);
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════ ANIMATION
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseFloat(el.dataset.target);
+                const suffix = el.dataset.suffix || '';
+                const dec = parseInt(el.dataset.decimals) || 0;
+                const dur = 2000; const start = performance.now();
+                function tick(now) {
+                    const p = Math.min((now - start) / dur, 1);
+                    const e = 1 - Math.pow(1 - p, 4);
+                    el.textContent = dec > 0 ? (target * e).toFixed(dec) + suffix : Math.floor(target * e).toLocaleString('de-DE') + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            });
+        }
+
+        function setupScrollReveal() {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.querySelectorAll('.bar-fill, .model-fill').forEach(bar => {
+                            setTimeout(() => bar.style.width = bar.dataset.width, 300);
+                        });
+                    }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        }
+
+        // ═══════════════════════════════════════════════════════════ INIT
+        document.addEventListener('DOMContentLoaded', () => {
+            buildTopicTable();
+            buildModelBars();
+            buildWordCloud();
+            buildTopConvs();
+            buildTimeline();
+            createMonthlyChart();
+            createHourlyChart();
+            createWeekdayChart();
+            createTopicDonut();
+            createModelDonut();
+            setupScrollReveal();
+            setTimeout(animateCounters, 300);
+            setTimeout(() => document.getElementById('compressionBar').style.width = '100%', 800);
+            buildHeatmap();
+            createTechChart();
+            createLangChart();
+            createLengthChart();
+            createModelEvolutionChart();
+        });
+
+        // ═══════════════════════════════════════ NEW CHARTS
+
+        function buildHeatmap() {
+            const container = document.getElementById('heatmapContainer');
+            const days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+            const maxVal = Math.max(...Object.values(heatmapData));
+            let html = '<div style="display:grid;grid-template-columns:40px repeat(24,1fr);gap:2px;align-items:center;">';
+            // Hour labels
+            html += '<div></div>';
+            for (let h = 0; h < 24; h++) {
+                html += `<div style="text-align:center;font-size:0.6rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">${h}</div>`;
+            }
+            // Rows
+            for (let d = 0; d < 7; d++) {
+                html += `<div style="font-size:0.72rem;color:var(--text-secondary);font-weight:600;text-align:right;padding-right:6px;">${days[d]}</div>`;
+                for (let h = 0; h < 24; h++) {
+                    const val = heatmapData[`${d}-${h}`] || 0;
+                    const intensity = val / maxVal;
+                    const alpha = 0.05 + intensity * 0.9;
+                    const bg = intensity > 0.7 ? `rgba(59,130,246,${alpha})` : intensity > 0.3 ? `rgba(99,102,241,${alpha})` : `rgba(148,163,184,${alpha})`;
+                    html += `<div style="aspect-ratio:1;border-radius:4px;background:${bg};display:flex;align-items:center;justify-content:center;font-size:0.55rem;color:rgba(255,255,255,${val > 10 ? 0.8 : 0.3});font-family:'JetBrains Mono',monospace;" title="${days[d]} ${h}:00 – ${val} Konv.">${val || ''}</div>`;
+                }
+            }
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function createTechChart() {
+            const ctx = document.getElementById('techChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: techData.map(t => t.name),
+                    datasets: [{
+                        data: techData.map(t => t.count),
+                        backgroundColor: techData.map(t => t.color + 'cc'),
+                        borderRadius: 6, borderSkipped: false, barPercentage: 0.7,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true },
+                        y: { grid: { display: false }, ticks: { ...chartDefaults, font: { size: 11, family: 'Inter' } } },
+                    }
+                }
+            });
+        }
+
+        function createLangChart() {
+            const ctx = document.getElementById('langChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Deutsch (61%)', 'Englisch (24%)', 'Gemischt (15%)'],
+                    datasets: [{
+                        data: [langData.de, langData.en, langData.mixed],
+                        backgroundColor: ['#3b82f6cc', '#10b981cc', '#f59e0bcc'],
+                        borderColor: '#06080f', borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '55%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 10, family: 'Inter' }, padding: 8, usePointStyle: true, pointStyleWidth: 8 } }
+                    }
+                }
+            });
+        }
+
+        function createLengthChart() {
+            const ctx = document.getElementById('lengthChart').getContext('2d');
+            const labels = Object.keys(lengthData);
+            const values = Object.values(lengthData);
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels.map(l => l + ' Msgs'),
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ['#3b82f6aa', '#8b5cf6aa', '#06b6d4aa', '#10b981aa', '#f59e0baa', '#f43f5eaa'],
+                        borderRadius: 6, borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { ...chartDefaults, font: { size: 9 } } },
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function createModelEvolutionChart() {
+            const ctx = document.getElementById('modelEvolutionChart').getContext('2d');
+            const seriesColors = {
+                'gpt-4o': '#8b5cf6', 'o1/o1-mini': '#94a3b8', 'o3-mini': '#2dd4bf',
+                'o3': '#3b82f6', 'o4-mini': '#f59e0b', 'gpt-5': '#10b981', 'gpt-5-2': '#f43f5e',
+            };
+            const datasets = Object.entries(modelEvolution.series).map(([name, data]) => ({
+                label: name,
+                data: data,
+                backgroundColor: (seriesColors[name] || '#64748b') + '88',
+                borderColor: seriesColors[name] || '#64748b',
+                borderWidth: 1,
+                fill: true,
+                tension: 0.3,
+                pointRadius: 0,
+            }));
+            new Chart(ctx, {
+                type: 'line',
+                data: { labels: modelEvolution.labels, datasets },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 10, family: 'Inter' }, padding: 8, usePointStyle: true, pointStyleWidth: 8 } },
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { ...chartDefaults, maxRotation: 45 } },
+                        y: { stacked: true, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true }
+                    },
+                    interaction: { mode: 'index', intersect: false },
+                }
+            });
+        }
+
+        // ══════════════════════ PERSONAL CHARTS
+
+        const hobbyData = [
+            { name: "Kaffee/Tee", count: 47, color: "#f59e0b" },
+            { name: "Reisen", count: 36, color: "#3b82f6" },
+            { name: "Surfen", count: 33, color: "#06b6d4" },
+            { name: "Fitness", count: 31, color: "#10b981" },
+            { name: "Flutter/Mobile", count: 31, color: "#6366f1" },
+            { name: "Fotografie", count: 21, color: "#ec4899" },
+            { name: "Gibson Les Paul", count: 18, color: "#f43f5e" },
+            { name: "Kochen", count: 17, color: "#fbbf24" },
+            { name: "Elektronik/Löten", count: 13, color: "#2dd4bf" },
+            { name: "3D-Druck", count: 12, color: "#94a3b8" },
+            { name: "Musik/Spotify", count: 12, color: "#8b5cf6" },
+            { name: "Garten", count: 12, color: "#22c55e" },
+            { name: "Whisky/Bier/Wein", count: 11, color: "#a78bfa" },
+            { name: "Fender", count: 11, color: "#fb7185" },
+            { name: "Smart Home", count: 10, color: "#64748b" },
+        ];
+
+        const lifeCatData = [
+            { name: "Beziehung & Sozial", count: 146, color: "#ec4899" },
+            { name: "Shopping & Produkte", count: 120, color: "#f59e0b" },
+            { name: "Texte & Schreiben", count: 85, color: "#3b82f6" },
+            { name: "Fitness & Sport", count: 83, color: "#10b981" },
+            { name: "Haustiere", count: 80, color: "#f43f5e" },
+            { name: "Auto & Mobilität", count: 50, color: "#6366f1" },
+            { name: "Finanzen & Investment", count: 50, color: "#2dd4bf" },
+            { name: "Kochen & Rezepte", count: 48, color: "#fbbf24" },
+            { name: "Gaming", count: 40, color: "#8b5cf6" },
+            { name: "Musik", count: 39, color: "#a78bfa" },
+            { name: "Reisen", count: 37, color: "#06b6d4" },
+            { name: "KI & ChatGPT", count: 34, color: "#94a3b8" },
+            { name: "Gesundheit", count: 26, color: "#22c55e" },
+            { name: "DIY & Maker", count: 22, color: "#fb7185" },
+            { name: "Mode & Style", count: 21, color: "#64748b" },
+            { name: "Filme & Serien", count: 20, color: "#818cf8" },
+        ];
+
+        const usagePatterns = [
+            { name: "Erstellen & Generieren", count: 581, color: "#3b82f6" },
+            { name: "Fragen & Erklärungen", count: 491, color: "#8b5cf6" },
+            { name: "Review & Korrektur", count: 153, color: "#10b981" },
+            { name: "Fehler & Debugging", count: 142, color: "#f43f5e" },
+            { name: "Übersetzungen", count: 29, color: "#f59e0b" },
+        ];
+
+        const toolData = [
+            { name: "Web-Browsing", count: 4454, color: "#3b82f6" },
+            { name: "Python/Code", count: 1948, color: "#10b981" },
+            { name: "File Search", count: 1795, color: "#8b5cf6" },
+            { name: "Advanced Data", count: 1281, color: "#06b6d4" },
+            { name: "MyFiles Browser", count: 599, color: "#f59e0b" },
+            { name: "Web Search", count: 414, color: "#f43f5e" },
+            { name: "Browser Open", count: 369, color: "#a78bfa" },
+            { name: "Container", count: 271, color: "#2dd4bf" },
+            { name: "DALL-E", count: 240, color: "#ec4899" },
+            { name: "Canvas Update", count: 142, color: "#fbbf24" },
+            { name: "Canvas Create", count: 119, color: "#6366f1" },
+        ];
+
+        function createHobbyChart() {
+            const ctx = document.getElementById('hobbyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: hobbyData.map(h => h.name),
+                    datasets: [{
+                        data: hobbyData.map(h => h.count),
+                        backgroundColor: hobbyData.map(h => h.color + 'cc'),
+                        borderRadius: 6, borderSkipped: false, barPercentage: 0.7,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true },
+                        y: { grid: { display: false }, ticks: { ...chartDefaults, font: { size: 10, family: 'Inter' } } },
+                    }
+                }
+            });
+        }
+
+        function createUsagePatternChart() {
+            const ctx = document.getElementById('usagePatternChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: usagePatterns.map(u => `${u.name} (${u.count})`),
+                    datasets: [{
+                        data: usagePatterns.map(u => u.count),
+                        backgroundColor: usagePatterns.map(u => u.color + 'cc'),
+                        borderColor: '#06080f', borderWidth: 3,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '50%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 10, family: 'Inter' }, padding: 8, usePointStyle: true, pointStyleWidth: 8 } }
+                    }
+                }
+            });
+        }
+
+        function createLifeCatChart() {
+            const ctx = document.getElementById('lifeCatChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: lifeCatData.map(c => c.name),
+                    datasets: [{
+                        data: lifeCatData.map(c => c.count),
+                        backgroundColor: lifeCatData.map(c => c.color + 'cc'),
+                        borderRadius: 6, borderSkipped: false, barPercentage: 0.7,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true },
+                        y: { grid: { display: false }, ticks: { ...chartDefaults, font: { size: 10, family: 'Inter' } } },
+                    }
+                }
+            });
+        }
+
+        function createToolChart() {
+            const ctx = document.getElementById('toolChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: toolData.map(t => t.name),
+                    datasets: [{
+                        data: toolData.map(t => t.count),
+                        backgroundColor: toolData.map(t => t.color + 'cc'),
+                        borderRadius: 6, borderSkipped: false, barPercentage: 0.7,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: chartDefaults, beginAtZero: true },
+                        y: { grid: { display: false }, ticks: { ...chartDefaults, font: { size: 10, family: 'Inter' } } },
+                    }
+                }
+            });
+        }
+
+        // Init personal charts
+        document.addEventListener('DOMContentLoaded', () => {
+            createHobbyChart();
+            createUsagePatternChart();
+            createLifeCatChart();
+            createToolChart();
+        });
+    </script>
+</body>
+
+</html>
